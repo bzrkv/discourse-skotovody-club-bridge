@@ -50,7 +50,9 @@ const TIERS = [
     who: "Эксперты · студенты · профильные медиа",
     desc: "Учёные, преподаватели профильных вузов, авторы отраслевых изданий и студенты-профильники.",
     price: "0",
-    period: "₽ · выдаётся вручную",
+    // spec data has "₽ · выдаётся вручную", but the price already renders
+    // "0 ₽" — keeping the ₽ here doubled it. Dropped for a clean read.
+    period: "· выдаётся вручную",
     formField: "«Эксперт» / «Студент» / «Медиа»",
     tone: "terracotta",
     cta: "Запросить статус",
