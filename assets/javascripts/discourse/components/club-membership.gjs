@@ -165,7 +165,11 @@ export default class ClubMembership extends Component {
             <p class="sktvd-mb-tier-desc">{{t.desc}}</p>
 
             <div class="sktvd-mb-tier-price">
-              <span class="sktvd-mb-tier-price-num">{{t.price}} ₽</span>
+              {{! ₽ comes from the period ("₽ / год"); only the zero price
+                  carries its own ₽ — matches membership.jsx mockup }}
+              <span class="sktvd-mb-tier-price-num">
+                {{if (eq t.price "0") "0 ₽" t.price}}
+              </span>
               <span class="sktvd-mb-tier-price-per">{{t.period}}</span>
             </div>
 
