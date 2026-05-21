@@ -1,11 +1,13 @@
 # frozen_string_literal: true
 
 # name: sktvd-club-bridge
-# about: WordPress → Discourse subscription state sync for Скотоводы Club. Receives HMAC-signed webhook from sktvd-auth (skotovody.com) on WC Subscription status changes and updates the `members` Discourse group accordingly.
-# version: 0.1.0
+# about: WordPress → Discourse subscription state sync for Скотоводы Club. Receives HMAC-signed webhook from sktvd-auth (skotovody.com) on WC Subscription status changes and updates the `members` Discourse group accordingly. Also serves the /membership pricing page.
+# version: 0.2.0
 # authors: bzrkv
 # url: https://github.com/bzrkv/skotovody-club
 # required_version: 3.0.0
+
+register_asset "stylesheets/club-membership.scss"
 
 after_initialize do
   module ::SktvdClubBridge
@@ -136,9 +138,28 @@ after_initialize do
   end
 
   # --------------------------------------------------------------------------
+  # Membership page — client-rendered static page at /membership
+  #
+  # The route-map (assets/javascripts/discourse/sktvd-membership-route-map.js)
+  # defines the Ember route; this controller serves the SPA shell so a direct
+  # load / refresh of /membership doesn't 404. Public — guests must see it.
+  # --------------------------------------------------------------------------
+  class ::SktvdClubBridge::MembershipController < ::ApplicationController
+    requires_plugin SktvdClubBridge::PLUGIN_NAME
+
+    skip_before_action :check_xhr
+    skip_before_action :redirect_to_login_if_required rescue nil
+
+    def index
+      render "default/empty"
+    end
+  end
+
+  # --------------------------------------------------------------------------
   # Route mount
   # --------------------------------------------------------------------------
   Discourse::Application.routes.append do
     post "/sktvd-club/subscription-sync" => "sktvd_club_bridge/webhook#subscription_sync"
+    get "/membership" => "sktvd_club_bridge/membership#index"
   end
 end
