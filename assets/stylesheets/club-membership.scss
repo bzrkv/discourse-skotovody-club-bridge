@@ -124,8 +124,10 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 14px;
-  padding-top: 40px;
-  padding-bottom: 24px;
+  // generous vertical rhythm — each section gets ~72px top / 56px bottom so
+  // the dark hero, the cards, the table and the FAQ read as distinct blocks
+  padding-top: 72px;
+  padding-bottom: 56px;
 }
 
 .sktvd-mb-tier {
@@ -316,7 +318,7 @@
 }
 
 // ─── S3 · COMPARISON TABLE ───────────────────────────────────
-.sktvd-mb-compare { padding-top: 48px; padding-bottom: 24px; }
+.sktvd-mb-compare { padding-top: 72px; padding-bottom: 56px; }
 
 .sktvd-mb-table {
   margin-top: 22px;
@@ -436,7 +438,7 @@
 }
 
 // ─── S4 · FAQ ────────────────────────────────────────────────
-.sktvd-mb-faq { padding-top: 56px; padding-bottom: 56px; max-width: 880px; }
+.sktvd-mb-faq { padding-top: 72px; padding-bottom: 80px; max-width: 880px; }
 
 .sktvd-mb-faq-head {
   text-align: center;
@@ -497,6 +499,10 @@
   .sktvd-mb-hero { padding: 32px 0 36px; }
   .sktvd-mb-h1 { font-size: 36px; }
   .sktvd-mb-h2 { font-size: 24px; }
+  // tighter section rhythm on narrow screens (desktop 72/56 is too airy here)
+  .sktvd-mb-tiers,
+  .sktvd-mb-compare { padding-top: 48px; padding-bottom: 40px; }
+  .sktvd-mb-faq { padding-top: 48px; padding-bottom: 56px; }
   .sktvd-mb-tiers { grid-template-columns: 1fr; gap: 12px; }
   .sktvd-mb-tier-desc { min-height: 0; }
   .sktvd-mb-table { display: none; }

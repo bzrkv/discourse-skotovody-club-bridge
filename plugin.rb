@@ -9,6 +9,11 @@
 
 register_asset "stylesheets/club-membership.scss"
 
+# `truck` is not in Discourse's default SVG sprite subset (unlike `house` /
+# `star`), so the Ассоциированный tier icon rendered as an empty <use> ref.
+# Bake it into the sprite. `ruble-sign` is already shipped — no need to add.
+register_svg_icon "truck"
+
 after_initialize do
   module ::SktvdClubBridge
     PLUGIN_NAME = "sktvd-club-bridge"
