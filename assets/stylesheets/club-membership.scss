@@ -173,10 +173,11 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
 
-  &.--floating {
-    position: absolute;
-    top: -10px;
-    left: 22px;
+  // Primary tier tag — solid tone fill, but in-flow at the same
+  // in-card position as the other tags (GUEST_LANDING_UPDATE: «все теги
+  // в одной позиции»). Was --floating (position:absolute, overhanging
+  // the card border) — that misaligned the primary card's heading.
+  &.--primary {
     background: var(--mb-tone);
     color: oklch(0.97 0.012 85);
     font-weight: 800;

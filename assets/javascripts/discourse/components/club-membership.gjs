@@ -153,7 +153,7 @@ export default class ClubMembership extends Component {
         {{#each this.tiers as |t|}}
           <div class="sktvd-mb-tier --{{t.tone}} {{if t.primary 'is-primary'}}">
             <span
-              class="sktvd-mb-tier-tag {{if t.primary '--floating'}}"
+              class="sktvd-mb-tier-tag {{if t.primary '--primary'}}"
             >{{t.tag}}</span>
 
             <div class="sktvd-mb-tier-head">
